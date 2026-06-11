@@ -11,8 +11,18 @@ app.get('/', (req, res) => {
 app.get('/produtos', (req, res) => {
     res.send('Meus produtos');
 });
+
+app.get('/sobre', (req, res) => {
+    res.send('Meus produtos');
+});
 app.get('/usuarios', (req, res) => {
-    res.send('Meus usuários');
+    const aluno = 
+        {nome:'Alexandre Ferreira', curso: 'Desenvolvimento de sistemas',
+             listaInteresse: ['IA', 'Consumo de Tokens', 'Negócios Locais',
+                'Full Stack Javascript'
+             ]};
+
+    res.json(aluno);
 });
 
 app.get('/exemplo', (req, res) => {
@@ -46,13 +56,31 @@ app.get('/resposta', (req, res) => {
      console.log("--- Metodos Res");
 
         res.send("MEnsagem Simples");
-        
-        res.send(2);
+    
+     console.log("--- Metodos Res");
 
         res.json({mensagem:'Ola', status:'sucesso'});
         res.status(201).json({criado: true});
-       // res.redirect('/outra-rota');
+       res.redirect('/outra-rota');
 });
+
+app.get('/api/produtos',(req, res)=>{
+    const produtos = [
+        {id:1, nome: 'Camiseta', preco: 29.99},
+        {id:2, nome: 'Camiseta 2', preco: 39.99},
+        {id:3, nome: 'Camiseta 3', preco: 49.99}
+    ];
+
+    res.json(produtos);
+});
+
+app.get('/api/produtos/1',(req, res)=>{
+   const produto = 
+        {id:1, nome: 'Camiseta', preco: 29.99};
+
+    res.json(produto);
+});
+
 
 
 app.post('/usuarios', (req, res) => {
